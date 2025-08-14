@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Restaurant {
+  id        String         @id @default(cuid())
+  name      String
+  settings  Json           @default("{}")
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  menus     Menu[]
+  sessions  OrderSession[]
+  orders    Order[]
+
+  @@map("restaurants")
+}
+
+model Menu {
+  id           String     @id @default(cuid())
+  restaurantId String
+  name         String
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  categories   Category[]
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@map("menus")
+}
+
+model Category {
+  id           String     @id @default(cuid())
+  menuId       String
+  name         String
+  displayOrder Int        @default(0)
+  menu         Menu       @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  items        MenuItem[]
+
+  @@map("categories")
+}
+
+model MenuItem {
+  id          String      @id @default(cuid())
+  categoryId  String
+  name        String
+  description String?
+  price       Decimal     @db.Decimal(10, 2)
+  inStock     Boolean     @default(true)
+  aliases     String[]    @default([])
+  category    Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  modifiers   Modifier[]
+  orderItems  OrderItem[]
+
+  @@map("menu_items")
+}
+
+model Modifier {
+  id              String       @id @default(cuid())
+  itemId          String
+  name            String
+  priceAdjustment Decimal      @default(0) @db.Decimal(10, 2)
+  type            ModifierType
+  required        Boolean      @default(false)
+  menuItem        MenuItem     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@map("modifiers")
+}
+
+model Order {
+  id                  String        @id @default(cuid())
+  restaurantId        String
+  sessionId           String?
+  status              OrderStatus   @default(IN_PROGRESS)
+  totalAmount         Decimal       @default(0) @db.Decimal(10, 2)
+  specialInstructions String[]      @default([])
+  audioLogUrl         String?
+  transcript          String?
+  createdAt           DateTime      @default(now())
+  completedAt         DateTime?
+  audioLogs           AudioLog[]
+  items               OrderItem[]
+  restaurant          Restaurant    @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  session             OrderSession? @relation(fields: [sessionId], references: [id])
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id                 String   @id @default(cuid())
+  orderId            String
+  menuItemId         String
+  quantity           Int      @default(1)
+  modifications      Json     @default("[]")
+  confidenceScore    Decimal  @default(0) @db.Decimal(5, 4)
+  originalTranscript String?
+  price              Decimal  @db.Decimal(10, 2)
+  menuItem           MenuItem @relation(fields: [menuItemId], references: [id])
+  order              Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("order_items")
+}
+
+model OrderSession {
+  id            String        @id @default(cuid())
+  restaurantId  String
+  staffMemberId String?
+  status        SessionStatus @default(ACTIVE)
+  audioStream   String?
+  startedAt     DateTime      @default(now())
+  lastActivity  DateTime      @default(now())
+  restaurant    Restaurant    @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  orders        Order[]
+
+  @@map("order_sessions")
+}
+
+model AudioLog {
+  id               String   @id @default(cuid())
+  orderId          String
+  audioUrl         String
+  transcript       String
+  duration         Int
+  confidenceScores Json     @default("{}")
+  createdAt        DateTime @default(now())
+  order            Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("audio_logs")
+}
+
+enum ModifierType {
+  ADDITION
+  SUBSTITUTION
+  REMOVAL
+  COOKING_STYLE
+}
+
+enum OrderStatus {
+  IN_PROGRESS
+  PENDING_REVIEW
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum SessionStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+}
