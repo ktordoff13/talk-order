@@ -23,6 +23,9 @@ import {
   RestaurantSettings
 } from './database.types';
 
+// Re-export types that are used in controllers
+export { CategoryWithItems, MenuItemWithModifiers } from './database.types';
+
 // API Response types
 export interface ApiResponse<T> {
   success: boolean;

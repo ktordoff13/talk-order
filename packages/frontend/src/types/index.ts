@@ -239,6 +239,99 @@ export interface ApiResponse<T> {
   message?: string;
 }
 
+export interface PaginatedResponse<T> {
+  data: T[];
+  total: number;
+  page: number;
+  limit: number;
+  hasNext: boolean;
+  hasPrev: boolean;
+}
+
+// Menu management types
+export interface MenuWithCategories extends Menu {
+  categories: CategoryWithItems[];
+}
+
+export interface CreateRestaurantRequest {
+  name: string;
+  settings?: Partial<RestaurantSettings>;
+}
+
+export interface UpdateRestaurantRequest {
+  name?: string;
+  settings?: Partial<RestaurantSettings>;
+}
+
+export interface CreateMenuRequest {
+  restaurantId: string;
+  name: string;
+  active?: boolean;
+}
+
+export interface CreateCategoryRequest {
+  menuId: string;
+  name: string;
+  displayOrder?: number;
+}
+
+export interface CreateMenuItemRequest {
+  categoryId: string;
+  name: string;
+  description?: string;
+  price: number;
+  aliases?: string[];
+  inStock?: boolean;
+}
+
+export interface CreateModifierRequest {
+  itemId: string;
+  name: string;
+  priceAdjustment?: number;
+  type: ModifierType;
+  required?: boolean;
+}
+
+// Order management types
+export interface CreateOrderRequest {
+  restaurantId: string;
+  sessionId?: string;
+  transcript?: string;
+}
+
+export interface UpdateOrderRequest {
+  status?: OrderStatus;
+  items?: OrderItemInput[];
+  specialInstructions?: string[];
+  transcript?: string;
+}
+
+export interface OrderItemInput {
+  menuItemId: string;
+  quantity: number;
+  modifications?: ModificationInput[];
+  originalTranscript?: string;
+}
+
+export interface ModificationInput {
+  modifierId: string;
+  type: ModifierType;
+  value: string;
+  priceAdjustment: number;
+}
+
+export interface OrderFilterRequest {
+  restaurantId: string;
+  status?: OrderStatus[];
+  dateFrom?: Date;
+  dateTo?: Date;
+  minAmount?: number;
+  maxAmount?: number;
+  sessionId?: string;
+  page?: number;
+  limit?: number;
+}
+
 // Component prop types
 export interface OrderingInterfaceProps {
   restaurantId: string;
