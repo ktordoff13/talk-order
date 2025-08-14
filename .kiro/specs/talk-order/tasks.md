@@ -22,7 +22,7 @@
   - Add settings page for wake word and confidence threshold configuration
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
 
-- [ ] 4. Implement core UI layout and navigation
+- [x] 4. Implement core UI layout and navigation
   - Create tablet-optimized split-screen layout component with responsive design
   - Build left panel for current order display with real-time updates
   - Implement right panel menu reference with category navigation

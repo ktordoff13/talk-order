@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Restaurant, MenuWithCategories, CategoryWithItems, MenuItemWithModifiers, ModifierType } from '../../types';
+import { Restaurant, MenuWithCategories, CategoryWithItems, MenuItemWithModifiers } from '../../types';
 
 interface MenuManagementProps {
   restaurant: Restaurant;
@@ -17,7 +17,7 @@ export const MenuManagement: React.FC<MenuManagementProps> = ({
   const [showCreateCategory, setShowCreateCategory] = useState(false);
   const [showCreateItem, setShowCreateItem] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<CategoryWithItems | null>(null);
-  const [selectedItem, setSelectedItem] = useState<MenuItemWithModifiers | null>(null);
+  const [selectedItem] = useState<MenuItemWithModifiers | null>(null);
 
   const handleCreateMenu = async (name: string) => {
     try {

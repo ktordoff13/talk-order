@@ -8,7 +8,6 @@ interface OrderQueueProps {
 }
 
 export const OrderQueue: React.FC<OrderQueueProps> = ({
-  restaurant,
   orders,
   onOrderUpdated,
 }) => {
