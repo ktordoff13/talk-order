@@ -5,6 +5,7 @@ import { AppService } from './app.service';
 import { RestaurantModule } from './restaurant/restaurant.module';
 import { MenuModule } from './menu/menu.module';
 import { OrderModule } from './order/order.module';
+import { WebSocketModule } from './websocket/websocket.module';
 import { PrismaService } from './prisma/prisma.service';
 
 @Module({
@@ -16,6 +17,7 @@ import { PrismaService } from './prisma/prisma.service';
     RestaurantModule,
     MenuModule,
     OrderModule,
+    WebSocketModule,
   ],
   controllers: [AppController],
   providers: [AppService, PrismaService],

@@ -30,7 +30,7 @@
   - Create order summary component with readable bullet-list format for staff
   - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.7, 7.1, 7.2_
 
-- [ ] 5. Set up WebSocket infrastructure for real-time communication
+- [x] 5. Set up WebSocket infrastructure for real-time communication
   - Configure Socket.io server in NestJS backend with proper CORS settings
   - Implement WebSocket service for broadcasting transcription and order updates
   - Create React WebSocket client with automatic reconnection handling
